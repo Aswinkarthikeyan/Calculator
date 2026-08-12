@@ -3,184 +3,105 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CALCULATOR</title>
-
-<style>
-    body{
-        height: 100%;
-        width: 100%;
-        display: flex;
-        position: absolute;
-        justify-content: center;
-        align-items: center;
-        font-family: Georgia, 'Times New Roman', Times, serif
-    }
-    #parent{
-        width: 600px;
-        height:fit-content;
-        display: block;
-        background-color: brown;
-        border: 1px solid black;
-        border-radius: 10px;
-        padding: 20px;
-        justify-content: center;
-        align-content: center;
-    }
-    #heading{
-        color: white;
-        display: flex;
-        justify-content: center;
-        align-items: center;
+    <title>TO DO LIST</title>
+    <style>
+        *{
+            margin: 0;
+            font-family: sans-serif;
         }
-    #buttons{
-        display: flex;
-        justify-content: center;   
-    }
-    button{
-        margin-right: 20px;
-        border-radius: 2px;
-        border: solid black 1px;
-    }
-    button:hover{
-        background-color: yellow;
-        color: black;
-    }
-    #results{
-        display: flex;
-        color: aliceblue;
-        justify-content: center;
-    }
-
-</style>
+        #navbar{
+            width: 100%;
+            top: 0;
+            left: 0;
+            padding: 10px;
+            background-color: goldenrod;
+            color: black;
+        }
+        body{
+         background-color: #d8cfa8;   
+        }
+        .listinput{
+            padding-top: 30px;
+        }
+        .listinput{
+            
+            display: flex;
+            justify-content: center;
+        }
+        .listinput input{
+         width: 200px;   
+         height: 50px;
+        }
+        .listinput button{
+            width: 70px;
+            height: 55px;
+            background-color: #ffd000;
+            border: 1px solid black;
+            border-left: 0px;
+            margin-left: -5px;
+        }
+        .container{
+            padding: 10px;
+        }
+        #list-container{
+                padding: 15px;
+                
+                max-width: max-content;
+                background-color: white;
+                color: black;
+                border: 1px solid black;
+                border-radius: 0%;
+                margin: 30px;
+                margin-left: 20px;
+                display: inline-block;
+                vertical-align: top;
+        }
+        #list-container button{
+            background-color: red;
+            color: white;
+            padding: 5px;
+            border: 1px solid black;
+        }
+    </style>
 </head>
 <body>
-    <form action="">
-    <div id="parent">
-    <div id="heading"><h1> CALCULATOR</h1></div>
-    <div id="inputs">
-    <span style="color: yellow;"> NUMBER 1: </span> <input type="number" id="number1">
-    <span style="color: yellow;">NUMBER 2:</span> <input type="number" id="number2"></div>
-    <br><br>
-    <div id="buttons">
-    <button type="submit" id="Add" onclick="add(event)">ADD</button>
-    <button type="submit" id="Sub" onclick="sub(event)">SUB</button>
-    <button type="submit" id="Mul" onclick="mul(event)">MUL</button>
-    <button type="submit" id="Div" onclick="div(event)">DIV</button>
-    <button type="submit" id="reset" onclick="">RESET</button>
+    <div id="navbar"><h2> TO DO LIST</h2></div>
+    <div class="listinput"><form action="">
+            <input id="inp" type="text" required placeholder="Your Text goes here...">
+    <button onclick="add(event)">ADD</button></form>
     </div>
-    <div id="results">
-    <p id="res">RESULT: _____</p>
+    <div id="container">
+    <div id="list-container">
+        <p>Your To-Do List goes here -><button class="deleted "; onclick="del(event)">DONE</button></p>
     </div>
-    </div></form>
-
-<script>
-    var num1 = document.getElementById("number1")
-    var num2 = document.getElementById("number2")
-    var result = document.getElementById("res")
-
-    function add(event){
-            var n1= num1.value
-    var n2= num2.value
-    
-    function getData(){
-
-    return new Promise(resolve => {
-
-        setTimeout(() => {
-
-            resolve(Number(n1)+Number(n2));
-
-        }, 100);
-
-    });
-
-}
-
-async function display() {
-
-    console.log("Loading...");
-    result.textContent= "RESULT:"+ "Loading..."
-
-    let res = await getData();
-
-    
-
-    console.log("Completed");
-    
-        console.log(res)
-        result.textContent= "RESULT:"+ res;
-}
-
-display();
-event.preventDefault()
-    }
-    function sub(event){
-            var n1= num1.value
-    var n2= num2.value
-        function getData(){
-            return new Promise(resolve=>{
-                setTimeout(()=>{
-                    resolve(Number(n1)-Number(n2))},1000);
-                })
-            }
-        async function display(){
-        console.log("LOADING...")
-        result.textContent= "RESULT:"+ "Loading...";
-        let res = await getData();
-        console.log("Completed")
-            console.log(res)
-        result.textContent= "RESULT:"+ res;
+    </div>
+<!--<p>${inp.value} &nbsp; &nbsp;<button id="dele" onclick="del(event)">DONE</button></p>-->
+    <script>
+        var ul = document.getElementById("list-container")
+        var inp=document.getElementById("inp")
+        var container = document.getElementById("container")
+        function add(event){
+            event.preventDefault()
+            var listitem = document.createElement("div")
+            listitem.setAttribute('id','list-container')
+            listitem.innerHTML=`<p>${inp.value} &nbsp; &nbsp;<button class="deleted" onclick="del(event)">DONE</button></p>`
+            container.append(listitem)
         }
-    display();
-    event.preventDefault()
-    }
-    function mul(){
-            var n1= num1.value
-    var n2= num2.value
-    function getData(){
-        return new Promise(resolve=>{
-            setTimeout(()=>{
-                resolve(Number(n1)*Number(n2))
-            },1000)
+    
+        var dele = document.querySelector(".deleted")
+            dele.addEventListener("mouseover",function(){
+            alert("This is the default List. Want to remove it!?")
         })
-    }
-        async function display(){
-            console.log("Loading...")
-            result.textContent="Result:"+"Loading..."
-            let res = await getData()
-            console.log("Completed")
-            console.log(res)
-            result.textContent="Result:"+res;
+        dele.addEventListener('click',function(){
+            alert('The Default items has been removed!')
+        })
+
+        function del(event){
+            event.target.parentElement.parentElement.remove()
+            
         }
-        display()
-        event.preventDefault()
-    }
-    function div(event){
-            var n1= num1.value
-    var n2= num2.value
-    function getData(){
-        return new Promise(resolve=>{
-            setTimeout(()=>{
-                resolve(Number(n1)/Number(n2))
-            },500)
-        })}
-        async function display(){
-            console.log("Loading...")
-            result.textContent="Result:"+"Loading..."
-            let res = await getData()
-            console.log("Completed")
-            console.log(res)
-            result.textContent=`Result: ${res}`
-        }
-        display()
-        event.preventDefault()
-    }
 
-
-
-
-
-</script>
-
+        
+    </script>
 </body>
 </html>

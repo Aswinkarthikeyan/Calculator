@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO DO LIST</title>
+    <style>
+        *{
+            margin: 0;
+            font-family: sans-serif;
+        }
+        #navbar{
+            width: 100%;
+            top: 0;
+            left: 0;
+            padding: 10px;
+            background-color: goldenrod;
+            color: black;
+        }
+        body{
+         background-color: #d8cfa8;   
+        }
+        .listinput{
+            padding-top: 30px;
+        }
+        .listinput{
+            
+            display: flex;
+            justify-content: center;
+        }
+        .listinput input{
+         width: 200px;   
+         height: 50px;
+        }
+        .listinput button{
+            width: 70px;
+            height: 55px;
+            background-color: #ffd000;
+            border: 1px solid black;
+            border-left: 0px;
+            margin-left: -5px;
+        }
+        .container{
+            padding: 10px;
+        }
+        #list-container{
+                padding: 15px;
+                
+                max-width: max-content;
+                background-color: white;
+                color: black;
+                border: 1px solid black;
+                border-radius: 0%;
+                margin: 30px;
+                margin-left: 20px;
+                display: inline-block;
+                vertical-align: top;
+        }
+        #list-container button{
+            background-color: red;
+            color: white;
+            padding: 5px;
+            border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar"><h2> TO DO LIST</h2></div>
+    <div class="listinput"><form action="">
+            <input id="inp" type="text" required placeholder="Your Text goes here...">
+    <button onclick="add(event)">ADD</button></form>
+    </div>
+    <div id="container">
+    <div id="list-container">
+        <p>Your To-Do List goes here -><button class="deleted "; onclick="del(event)">DONE</button></p>
+    </div>
+    </div>
+<!--<p>${inp.value} &nbsp; &nbsp;<button id="dele" onclick="del(event)">DONE</button></p>-->
+    <script>
+        var ul = document.getElementById("list-container")
+        var inp=document.getElementById("inp")
+        var container = document.getElementById("container")
+        function add(event){
+            event.preventDefault()
+            var listitem = document.createElement("div")
+            listitem.setAttribute('id','list-container')
+            listitem.innerHTML=`<p>${inp.value} &nbsp; &nbsp;<button class="deleted" onclick="del(event)">DONE</button></p>`
+            container.append(listitem)
+        }
+    
+        var dele = document.querySelector(".deleted")
+            dele.addEventListener("mouseover",function(){
+            alert("This is the default List. Want to remove it!?")
+        })
+        dele.addEventListener('click',function(){
+            alert('The Default items has been removed!')
+        })
+
+        function del(event){
+            event.target.parentElement.parentElement.remove()
+            
+        }
+
+        
+    </script>
+</body>
+</html>
